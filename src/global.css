@@ -1,0 +1,92 @@
+/* global.css — estilos compartidos por todas las páginas. */
+
+:root {
+  --accent:   #f5c518;
+  --bg-card:  #2e2e2e;
+  --text:     #f0f0f0;
+  --text-dim: #a0a0a0;
+  --danger:   #e05d44;
+  --success:  #4caf50;
+  --radius:   18px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  color: var(--text);
+  background: linear-gradient(to bottom, #111 0%, #1c1c1c 40%, #2a2a2a 100%) fixed;
+}
+
+a { color: inherit; }
+
+/* Logo fijo */
+.top-logo { position: fixed; top: 24px; left: 36px; z-index: 50; }
+.top-logo i { font-size: 40px; color: var(--accent); }
+
+/* Wrapper de cada vista */
+.page { padding: 110px 120px 140px; min-height: 100vh; }
+
+/* Botón "volver" */
+.back-btn {
+  display: inline-flex; 
+  align-items: center;
+  background: none; 
+  border: none; 
+  color: var(--text-dim);
+  font-size: 20px; padding: 8px 12px;
+  border-radius: 50%;
+  margin-bottom: 20px; 
+  text-decoration: none;
+  cursor: pointer;
+}
+
+/*.back-btn:hover { 
+  color: var(--accent); background: rgba(245,197,24,.1);
+}*/
+
+.back-btn.back-btn-fixed {
+  position: fixed;
+  top: 24px;
+  left: 100px;
+  z-index: 50;
+}
+
+/* Botones píldora */
+.pill-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--accent); color: #111; border: none;
+  border-radius: 50px; padding: 16px 48px;
+  font-size: 17px; font-weight: 700; text-decoration: none;
+  cursor: pointer; transition: background .2s;
+}
+.pill-btn:hover    { background: #e0b414; }
+.pill-btn:disabled { opacity: .5; cursor: not-allowed; }
+.pill-btn.outline  { background: transparent; color: var(--accent); border: 2.5px solid var(--accent); }
+.pill-btn.outline:hover { background: rgba(245,197,24,.1); }
+
+/* Acciones fijas al fondo */
+.bottom-actions {
+  position: fixed; bottom: 52px; left: 0; right: 0;
+  display: flex; justify-content: center; gap: 40px; z-index: 30;
+}
+
+/* Estado vacío genérico */
+.empty-state {
+  display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 80px 0; color: var(--text-dim); grid-column: 1 / -1;
+}
+
+/* Modal genérico */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.75);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal-box {
+  background: var(--bg-card); border-radius: var(--radius);
+  padding: 40px 48px; max-width: 460px; width: 90%; text-align: center;
+}
+.modal-box h2 { font-size: 22px; margin-bottom: 12px; }
+.modal-box p  { color: var(--text-dim); margin-bottom: 30px; }
+.modal-btns   { display: flex; gap: 16px; justify-content: center; }
